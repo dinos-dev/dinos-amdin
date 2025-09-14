@@ -63,7 +63,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="modalTitle">피드 상세 정보</h2>
-                <button class="close-btn" id="closeModal">&times;</button>
+                <button class="close-btn" id="closeModal" onclick="closeFeedModal()">&times;</button>
             </div>
             <div class="modal-body" id="modalBody">
                 <!-- 상세 정보가 여기에 표시됩니다 -->
@@ -76,7 +76,7 @@
         <div class="modal-content json-modal">
             <div class="modal-header">
                 <h2>JSON 데이터 뷰어</h2>
-                <button class="close-btn" id="closeJsonModal">&times;</button>
+                <button class="close-btn" id="closeJsonModal" onclick="closeJsonModalHandler()">&times;</button>
             </div>
             <div class="modal-body">
                 <pre id="jsonContent"></pre>

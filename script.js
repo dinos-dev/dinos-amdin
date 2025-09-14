@@ -77,9 +77,7 @@ function setupEventListeners() {
         });
     });
     
-    // 모달 닫기
-    closeModal.addEventListener('click', closeFeedModal);
-    closeJsonModal.addEventListener('click', closeJsonModalHandler);
+    // 모달 닫기 - HTML에서 onclick으로 직접 호출하므로 이벤트 리스너 제거
     
     // 모달 배경 클릭으로 닫기
     feedModal.addEventListener('click', function(e) {
@@ -91,6 +89,24 @@ function setupEventListeners() {
     jsonModal.addEventListener('click', function(e) {
         if (e.target === jsonModal) {
             closeJsonModalHandler();
+        }
+    });
+    
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            console.log('ESC 키 눌림');
+            const feedModalEl = document.getElementById('feedModal');
+            const jsonModalEl = document.getElementById('jsonModal');
+            
+            if (feedModalEl && !feedModalEl.classList.contains('hidden')) {
+                console.log('피드 모달 닫기 시도');
+                closeFeedModal();
+            }
+            if (jsonModalEl && !jsonModalEl.classList.contains('hidden')) {
+                console.log('JSON 모달 닫기 시도');
+                closeJsonModalHandler();
+            }
         }
     });
 }
@@ -361,14 +377,28 @@ function viewJsonData(feedId) {
     jsonModal.classList.remove('hidden');
 }
 
-// 모달 닫기
+// 모달 닫기 함수들
 function closeFeedModal() {
-    feedModal.classList.add('hidden');
+    console.log('피드 모달 닫기 시도');
+    const modal = document.getElementById('feedModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        console.log('피드 모달 닫힘');
+    }
 }
 
 function closeJsonModalHandler() {
-    jsonModal.classList.add('hidden');
+    console.log('JSON 모달 닫기 시도');
+    const modal = document.getElementById('jsonModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        console.log('JSON 모달 닫힘');
+    }
 }
+
+// 전역 함수로 등록
+window.closeFeedModal = closeFeedModal;
+window.closeJsonModalHandler = closeJsonModalHandler;
 
 // 통계 업데이트
 function updateStats() {
