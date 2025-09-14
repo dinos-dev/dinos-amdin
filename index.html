@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinos Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1>Dinos Admin</h1>
+            <p>아래 600 X 400 placeholder 이미지에 맞는 이미지를 정해주세요</p>
+        </header>
+
+        <!-- 필터 및 검색 영역 -->
+        <!-- <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="키워드, 페르소나, 캐릭터로 검색...">
+                <button id="searchBtn">검색</button>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="챠밍 다이노">챠밍 다이노</button>
+                <button class="filter-btn" data-filter="핫 다이노">핫 다이노</button>
+                <button class="filter-btn" data-filter="품격 다이노">품격 다이노</button>
+            </div>
+        </div> -->
+
+        <!-- 통계 정보 -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalFeeds">0</span>
+                <span class="stat-label">총 피드 수</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalRestaurants">0</span>
+                <span class="stat-label">총 레스토랑 수</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalMenus">0</span>
+                <span class="stat-label">총 메뉴 수</span>
+            </div>
+        </div>
+
+        <!-- 피드 목록 -->
+        <div class="feeds-container">
+            <div id="feedsList" class="feeds-list">
+                <!-- 피드 카드들이 여기에 동적으로 생성됩니다 -->
+            </div>
+        </div>
+
+        <!-- 로딩 인디케이터 -->
+        <div id="loadingIndicator" class="loading hidden">
+            <div class="spinner"></div>
+            <p>데이터를 불러오는 중...</p>
+        </div>
+    </div>
+
+    <!-- 피드 상세 모달 -->
+    <div id="feedModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">피드 상세 정보</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 상세 정보가 여기에 표시됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON 데이터 뷰어 모달 -->
+    <div id="jsonModal" class="modal hidden">
+        <div class="modal-content json-modal">
+            <div class="modal-header">
+                <h2>JSON 데이터 뷰어</h2>
+                <button class="close-btn" id="closeJsonModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre id="jsonContent"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
